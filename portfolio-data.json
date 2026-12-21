@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T01:56:54.933Z",
+  "updatedAt": "2026-12-21T02:06:53.987Z",
   "categories": [
     "브랜드·인터뷰",
     "유튜브·콘텐츠",
@@ -17,7 +17,7 @@
       "category": "유튜브·콘텐츠",
       "format": "자동차 유튜브",
       "thumbnail": "https://i.ytimg.com/vi/cxOC1bXKx3s/hqdefault.jpg",
-      "featuredOrder": null,
+      "featuredOrder": 1,
       "visible": true,
       "duration": "8:08"
     },
@@ -101,7 +101,7 @@
       "category": "유튜브·콘텐츠",
       "format": "",
       "thumbnail": "https://i.ytimg.com/vi/NfCqeF-Qpg4/hqdefault.jpg",
-      "featuredOrder": 1,
+      "featuredOrder": null,
       "visible": true
     },
     {
@@ -212,7 +212,7 @@
       "format": "YouTube Shorts",
       "thumbnail": "https://i.ytimg.com/vi/hQ_kcmHYoNw/hqdefault.jpg",
       "featuredOrder": null,
-      "visible": true
+      "visible": false
     },
     {
       "id": "i6Qa6d2Jlzc",
@@ -366,7 +366,7 @@
       "format": "YouTube Shorts",
       "thumbnail": "https://i.ytimg.com/vi/arm5oq2zGNk/hqdefault.jpg",
       "featuredOrder": null,
-      "visible": true
+      "visible": false
     },
     {
       "id": "n2Iy9KXwuog",
@@ -377,7 +377,7 @@
       "format": "YouTube Shorts",
       "thumbnail": "https://i.ytimg.com/vi/n2Iy9KXwuog/hqdefault.jpg",
       "featuredOrder": null,
-      "visible": true
+      "visible": false
     },
     {
       "id": "mx5nvdaTeLI",
@@ -388,7 +388,7 @@
       "format": "YouTube Shorts",
       "thumbnail": "https://i.ytimg.com/vi/mx5nvdaTeLI/hqdefault.jpg",
       "featuredOrder": null,
-      "visible": true
+      "visible": false
     },
     {
       "id": "00J9c2HU2yI",
@@ -399,7 +399,7 @@
       "format": "YouTube Shorts",
       "thumbnail": "https://i.ytimg.com/vi/00J9c2HU2yI/hqdefault.jpg",
       "featuredOrder": null,
-      "visible": true
+      "visible": false
     },
     {
       "id": "y3t1w3OJkyo",
@@ -410,7 +410,7 @@
       "format": "YouTube Shorts",
       "thumbnail": "https://i.ytimg.com/vi/y3t1w3OJkyo/hqdefault.jpg",
       "featuredOrder": null,
-      "visible": true
+      "visible": false
     },
     {
       "id": "-jkEsbLNUXg",

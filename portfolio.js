@@ -44,7 +44,7 @@
     const visual=document.createElement('div');visual.className='pf-card-visual';visual.append(makeImage(work,{large:!!work.featuredOrder}));
     const number=document.createElement('span');number.className='pf-work-index';number.textContent=String(variant==='gallery'?index+1:work.featuredOrder||index+1).padStart(2,'0');visual.append(number);
     const info=document.createElement('div');info.className='pf-card-info';info.innerHTML=`<div class="pf-card-category"><span>${esc(work.category)}</span>${icon('external',18)}</div><h3>${esc(work.title)}</h3>${variant==='lead'?`<span class="pf-card-view">작업 자세히 보기 ${icon('arrow',17)}</span>`:''}`;
-    card.append(visual,info);card.addEventListener('click',()=>openWork(work));return card;
+    card.append(visual,info);card.addEventListener('click',()=>openWork(work,variant==='gallery'?state.filtered:state.featured));return card;
   }
   function renderHero(announce=false){
     const work=state.featured[state.hero];
@@ -52,17 +52,17 @@
     if(!work){$('#heroTitle').textContent='등록된 대표 작업이 없습니다.';return;}
     const play=document.createElement('span');play.className='pf-hero-play';play.innerHTML=icon('play',28);$('#heroFilm').replaceChildren(makeImage(work,{eager:true,large:true}),play);
     $('#heroFilm').setAttribute('aria-label',`대표 영상 보기: ${work.title}`);$('#heroDetails').setAttribute('aria-label',`대표 영상 상세 보기: ${work.title}`);
-    $('#heroCategory').textContent=work.category;$('#heroTitle').textContent=work.title;$('#heroCounter').innerHTML=`${String(state.hero+1).padStart(2,'0')} <i>/</i> ${String(state.featured.length).padStart(2,'0')}`;
-    if(announce)$('#heroAnnouncement').textContent=`대표 영상 ${state.hero+1}/${state.featured.length}. ${work.title}`;
+    $('#heroCategory').textContent=[work.category,work.duration].filter(Boolean).join(' · ');$('#heroTitle').textContent=work.videoId==='cxOC1bXKx3s'?'BMW X7 40d':work.title;$('#heroCounter').innerHTML=`${String(state.hero+1).padStart(2,'0')} <i>/</i> ${String(state.featured.length).padStart(2,'0')}`;
+    if(announce)renderFeatured();if(announce)$('#heroAnnouncement').textContent=`대표 영상 ${state.hero+1}/${state.featured.length}. ${work.title}`;
   }
   function changeHero(direction){if(!state.featured.length)return;state.hero=(state.hero+direction+state.featured.length)%state.featured.length;renderHero(true);}
   $('#heroPrevious').addEventListener('click',()=>changeHero(-1));$('#heroNext').addEventListener('click',()=>changeHero(1));
   $('#heroFilm').addEventListener('click',()=>{if(state.featured[state.hero])openWork(state.featured[state.hero]);});$('#heroDetails').addEventListener('click',()=>{if(state.featured[state.hero])openWork(state.featured[state.hero]);});
   $('.pf-hero-work').addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();changeHero(event.key==='ArrowLeft'?-1:1);}});
   function renderFeatured(){
-    $('#featuredCount').textContent=String(state.featured.length).padStart(2,'0');$('#archiveCount').textContent=String(state.works.length).padStart(2,'0');const grid=$('#selectedGrid');grid.replaceChildren();
+    $('#featuredCount').textContent=String(Math.max(0,state.featured.length-1)).padStart(2,'0');$('#totalWorks').textContent=state.works.length;$('#archiveCount').textContent=String(state.works.length).padStart(2,'0');const grid=$('#selectedGrid');grid.replaceChildren();
     if(!state.featured.length){grid.innerHTML='<p class="pf-data-error">등록된 대표 작업이 없습니다.</p>';return;}
-    grid.append(makeCard(state.featured[0],'lead'));const support=document.createElement('div');support.className='pf-selected-support';state.featured.slice(1).forEach(work=>support.append(makeCard(work,'small')));grid.append(support);
+    state.featured.forEach((work,i)=>{if(i!==state.hero)grid.append(makeCard(work,'small',i));});
   }
   function pickCategory(category,scroll=false){
     state.category=category;state.visible=6;if(scroll){state.search='';$('#workSearch').value='';jump('pf-work');}
@@ -75,21 +75,23 @@
     state.categories.forEach((category,index)=>{const field=document.createElement('button');field.type='button';field.innerHTML=`<span>${esc(category)}</span>${index<state.categories.length-1?'<i aria-hidden="true">/</i>':''}`;field.addEventListener('click',()=>pickCategory(category,true));fields.append(field);const row=document.createElement('button');row.type='button';row.innerHTML=`<span class="pf-field-number">${String(index+1).padStart(2,'0')}</span><span><strong>${esc(category)}</strong><small>${esc(descriptions[category]||'')}</small></span>${icon('external',19)}`;row.addEventListener('click',()=>pickCategory(category,true));about.append(row);});
   }
   function renderGallery(){
-    const query=state.search.trim().toLocaleLowerCase('ko');const filtered=state.ordered.filter(work=>(state.category==='전체'||work.category===state.category)&&(work.title+' '+work.category+' '+(work.format||'')).toLocaleLowerCase('ko').includes(query));const visible=filtered.slice(0,state.visible),grid=$('#workGrid');grid.replaceChildren();visible.forEach(work=>grid.append(makeCard(work,'gallery',state.ordered.indexOf(work))));
+    const query=state.search.trim().toLocaleLowerCase('ko');const filtered=state.ordered.filter(work=>(state.category==='전체'||work.category===state.category)&&(work.title+' '+(work.videoId==='cxOC1bXKx3s'?'BMW X7 40d ':'')+work.category+' '+(work.format||'')).toLocaleLowerCase('ko').includes(query));state.filtered=filtered;const visible=filtered.slice(0,state.visible),grid=$('#workGrid');grid.replaceChildren();visible.forEach(work=>grid.append(makeCard(work,'gallery',state.ordered.indexOf(work))));
     $('#emptyState').hidden=filtered.length!==0;$('#loadMoreSection').hidden=visible.length>=filtered.length;$('#remainingCount').textContent=`${filtered.length-visible.length}개 남음`;$('#resultsInfo').innerHTML=`<span>${esc(state.category==='전체'?'모든 작업':state.category)} <strong>${filtered.length}</strong></span><span>${query?'“'+esc(state.search)+'” 검색 결과 · ':''}${visible.length} / ${filtered.length} 표시</span>`;
   }
   $('#workSearch').addEventListener('input',event=>{state.search=event.target.value;state.visible=6;renderGallery();});$('#resetSearch').addEventListener('click',()=>{state.search='';$('#workSearch').value='';pickCategory('전체');$('#workSearch').focus();});
   $('#loadMore').addEventListener('click',event=>{const previousCount=state.visible;state.visible+=6;renderGallery();if(event.detail===0)$('#workGrid').children[previousCount]?.focus();});
-  function openWork(work){
-    previousFocus=document.activeElement;previousOverflow=document.body.style.overflow;$('#workDialogTitle').textContent=work.title;$('#workDialogCategory').textContent=work.category;$('#youtubeLink').href=work.url;$('#originalVideoLink').href=work.url;$('#playerHelp').textContent='재생이 제한되거나 원활하지 않으면 YouTube에서 확인해주세요.';
+  function openWork(work,list=state.featured){
+    activeWork=work; sequence=list;clearTimeout(playerTimer);$('#copyStatus').textContent='';$('#prevWork').disabled=$('#nextWork').disabled=list.length<2;
+    if(!dialog.open){
+    previousFocus=document.activeElement;previousOverflow=document.body.style.overflow;}$('#workDialogTitle').textContent=work.title;$('#workDialogCategory').textContent=work.category;$('#youtubeLink').href=work.url;$('#originalVideoLink').href=work.url;$('#playerHelp').textContent='재생이 제한되거나 원활하지 않으면 YouTube에서 확인해주세요.';
     const player=$('#workPlayer');player.className='pf-player'+(work.category==='숏폼'?' pf-player-short':'');const start=document.createElement('button');start.type='button';start.className='pf-player-start';start.setAttribute('aria-label',`${work.title} 영상 재생`);const image=document.createElement('img');image.src=imageFor(work,!!work.featuredOrder);image.alt=`${work.title} 영상 썸네일`;image.addEventListener('error',()=>{if(image.src!==imageFor(work))image.src=imageFor(work);},{once:true});const overlay=document.createElement('span');overlay.className='pf-player-start-overlay';overlay.innerHTML=`<span class="pf-player-circle">${icon('play',30)}</span><span>영상 재생</span>`;start.append(image,overlay);start.addEventListener('click',()=>playWork(work));player.replaceChildren(start);
-    $('#workDetails').innerHTML=`<div><dt>작업 분야</dt><dd>${esc(work.category)}</dd></div>${work.format?`<div><dt>영상 형식</dt><dd>${esc(work.format)}</dd></div>`:''}<div><dt>자료 출처</dt><dd>박치헌 영상 편집 포트폴리오</dd></div>`;document.body.style.overflow='hidden';dialog.showModal();
+    $('#workDetails').innerHTML=`<div><dt>작업 분야</dt><dd>${esc(work.category)}</dd></div>${work.format?`<div><dt>영상 형식</dt><dd>${esc(work.format)}</dd></div>`:''}${work.duration?'<div><dt>재생시간</dt><dd>'+esc(work.duration)+'</dd></div>':''}`;document.body.style.overflow='hidden';if(!dialog.open)dialog.showModal();dialog.scrollTop=0;
   }
   function playWork(work){
     const id=videoId(work);if(!id){$('#playerHelp').textContent='이 영상은 원본 링크에서 확인해주세요.';return;}
     const player=$('#workPlayer'),loading=document.createElement('span');loading.className='pf-player-loading';loading.setAttribute('role','status');loading.textContent='영상 플레이어를 불러오고 있습니다.';const iframe=document.createElement('iframe');iframe.title=`${work.title} YouTube 영상 플레이어`;iframe.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';iframe.referrerPolicy='strict-origin-when-cross-origin';iframe.allowFullscreen=true;iframe.addEventListener('load',()=>{clearTimeout(playerTimer);loading.remove();});iframe.addEventListener('error',()=>{$('#playerHelp').textContent='플레이어를 불러오지 못했습니다. YouTube에서 확인해주세요.';});playerTimer=setTimeout(()=>{$('#playerHelp').textContent='플레이어가 늦게 열리면 YouTube에서 확인해주세요.';},10000);player.replaceChildren(loading,iframe);
   }
-  const closeWork=()=>dialog.close();$('#closeDialog').addEventListener('click',closeWork);dialog.addEventListener('cancel',event=>{event.preventDefault();closeWork();});dialog.addEventListener('close',()=>{clearTimeout(playerTimer);$('#workPlayer').replaceChildren();document.body.style.overflow=previousOverflow;previousFocus?.focus({preventScroll:true});});
+  const closeWork=()=>dialog.close();$('#closeDialog').addEventListener('click',closeWork);dialog.addEventListener('cancel',event=>{event.preventDefault();closeWork();});dialog.addEventListener('close',()=>{if(new URL(location.href).searchParams.has('work')){const url=new URL(location.href);url.searchParams.delete('work');history.replaceState(null,'',url);}clearTimeout(playerTimer);$('#workPlayer').replaceChildren();document.body.style.overflow=previousOverflow;previousFocus?.focus({preventScroll:true});});
   dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)closeWork();});
   dialog.addEventListener('keydown',event=>{if(event.key!=='Tab')return;const elements=[...dialog.querySelectorAll('button:not([disabled]), a[href], iframe, [tabindex]:not([tabindex="-1"])')].filter(element=>element.getClientRects().length>0),first=elements[0],last=elements[elements.length-1];if(event.shiftKey&&(document.activeElement===first||!dialog.contains(document.activeElement))){event.preventDefault();last?.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}});
   function showLoadError(){
@@ -99,8 +101,29 @@
     try{
       const response=await fetch(`portfolio-data.json?v=${Date.now()}`,{cache:'no-store'});if(!response.ok)throw new Error('Portfolio request failed: '+response.status);const data=await response.json(),seen=new Set();
       state.works=(Array.isArray(data.works)?data.works:[]).filter(work=>{if(work.visible===false||!work.title||!work.url)return false;try{if(!['https:','http:'].includes(new URL(work.url).protocol))return false;}catch{return false;}const key=videoId(work)||work.url;if(seen.has(key))return false;seen.add(key);return true;});
-      state.featured=state.works.filter(work=>Number.isInteger(work.featuredOrder)&&work.featuredOrder>0).sort((a,b)=>a.featuredOrder-b.featuredOrder).slice(0,5);state.ordered=[...state.featured,...state.works.filter(work=>!state.featured.includes(work))];const present=new Set(state.works.map(work=>work.category).filter(Boolean)),order=Array.isArray(data.categories)?data.categories:preferred;state.categories=[...order.filter(category=>present.has(category)),...[...present].filter(category=>!order.includes(category))];state.hero=0;renderHero();renderFeatured();renderCategories();renderGallery();
+      state.featured=state.works.filter(work=>Number.isInteger(work.featuredOrder)&&work.featuredOrder>0).sort((a,b)=>a.featuredOrder-b.featuredOrder).slice(0,5);state.ordered=[...state.works.filter(work=>!state.featured.includes(work)),...state.featured];const present=new Set(state.works.map(work=>work.category).filter(Boolean)),order=Array.isArray(data.categories)?data.categories:preferred;state.categories=[...order.filter(category=>present.has(category)),...[...present].filter(category=>!order.includes(category))];state.hero=0;renderHero();renderFeatured();renderCategories();renderGallery();
+      const id=new URL(location.href).searchParams.get('work');
+      const selected=id&&state.works.find(w=>(videoId(w)||w.id)===id);
+      if(selected)openWork(selected,state.ordered);
     }catch(error){console.error(error);showLoadError();}
   }
+
+  let activeWork,sequence=[];
+  function step(delta){
+    openWork(sequence[(sequence.indexOf(activeWork)+delta+sequence.length)%sequence.length],sequence);
+    if(new URL(location.href).searchParams.has('work')) history.replaceState(null,'',workUrl());
+  }
+  function workUrl(){
+    const url=new URL(location.href);url.hash='';url.searchParams.set('work',videoId(activeWork)||activeWork.id);return url.href;
+  }
+  async function copy(value,status){
+    try{await navigator.clipboard.writeText(value);status.textContent='복사했습니다.';}
+    catch{window.prompt('아래 내용을 복사해 주세요.',value);}
+    setTimeout(()=>status.textContent='',2000);
+  }
+  $('#prevWork').onclick=()=>step(-1);
+  $('#nextWork').onclick=()=>step(1);
+  $('#copyAddress').onclick=()=>copy('chiheon@st-basement.com',$('#emailStatus'));
+  $('#copyWork').onclick=()=>copy(workUrl(),$('#copyStatus'));
   loadPortfolio();
 })();
