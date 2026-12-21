@@ -46,23 +46,70 @@
     const info=document.createElement('div');info.className='pf-card-info';info.innerHTML=`<div class="pf-card-category"><span>${esc(work.category)}</span>${icon('external',18)}</div><h3>${esc(work.title)}</h3>${variant==='lead'?`<span class="pf-card-view">작업 자세히 보기 ${icon('arrow',17)}</span>`:''}`;
     card.append(visual,info);card.addEventListener('click',()=>openWork(work,variant==='gallery'?state.filtered:state.featured));return card;
   }
+
+  const shortTitles={
+    cxOC1bXKx3s:'BMW X7 40d', FEsH7DMxro4:'B2B 마케팅 교육',
+    ZqAlakwcD_A:'엘든링 스토리 요약',r_94zBPR0qU:'Number One – Bankai',
+    c25pVN3qHi8:'OB맥주 선정작 인터뷰'
+  };
+  const filmName=w=>shortTitles[videoId(w)]||w.title;
+  const two=n=>String(n).padStart(2,'0');
   function renderHero(announce=false){
     const work=state.featured[state.hero];
-    ['heroPrevious','heroNext','heroFilm','heroDetails'].forEach(id=>{document.getElementById(id).disabled=!work||((id==='heroPrevious'||id==='heroNext')&&state.featured.length<2);});
+    for(const id of ['heroFilm','heroDetails','heroNext','heroPrevious']){
+      document.getElementById(id).disabled=!work||(['heroNext','heroPrevious'].includes(id)&&state.featured.length<2);
+    }
     if(!work){$('#heroTitle').textContent='등록된 대표 작업이 없습니다.';return;}
-    const play=document.createElement('span');play.className='pf-hero-play';play.innerHTML=icon('play',28);$('#heroFilm').replaceChildren(makeImage(work,{eager:true,large:true}),play);
-    $('#heroFilm').setAttribute('aria-label',`대표 영상 보기: ${work.title}`);$('#heroDetails').setAttribute('aria-label',`대표 영상 상세 보기: ${work.title}`);
-    $('#heroCategory').textContent=[work.category,work.duration].filter(Boolean).join(' · ');$('#heroTitle').textContent=work.videoId==='cxOC1bXKx3s'?'BMW X7 40d':work.title;$('#heroCounter').innerHTML=`${String(state.hero+1).padStart(2,'0')} <i>/</i> ${String(state.featured.length).padStart(2,'0')}`;
-    if(announce)renderFeatured();if(announce)$('#heroAnnouncement').textContent=`대표 영상 ${state.hero+1}/${state.featured.length}. ${work.title}`;
+    document.getElementById('heroFilm').classList.toggle('fit-poster',videoId(work)!=='cxOC1bXKx3s');
+    const frame=makeImage(work,{large:true,eager:true});
+    $('#heroFilm').replaceChildren(frame);
+    $('#heroFilm').setAttribute('aria-label',work.title+' 재생');
+    $('#heroTitle').textContent=filmName(work);
+    $('#heroTitle').classList.toggle('korean',/[가-힣]/.test(filmName(work)));
+    $('#heroCounter').textContent=two(state.hero+1)+' / '+two(state.featured.length);
+    $('#runTime').textContent=work.duration?' · '+work.duration.padStart(5,'0'):'';
+    $('#heroCategory').textContent=work.videoId==='cxOC1bXKx3s'?'자동차 콘텐츠':work.category;
+    if(announce){
+      $('#heroAnnouncement').textContent=filmName(work)+' '+(state.hero+1)+' / '+state.featured.length;
+      updateStrip();
+    }
   }
-  function changeHero(direction){if(!state.featured.length)return;state.hero=(state.hero+direction+state.featured.length)%state.featured.length;renderHero(true);}
-  $('#heroPrevious').addEventListener('click',()=>changeHero(-1));$('#heroNext').addEventListener('click',()=>changeHero(1));
-  $('#heroFilm').addEventListener('click',()=>{if(state.featured[state.hero])openWork(state.featured[state.hero]);});$('#heroDetails').addEventListener('click',()=>{if(state.featured[state.hero])openWork(state.featured[state.hero]);});
-  $('.pf-hero-work').addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();changeHero(event.key==='ArrowLeft'?-1:1);}});
+  function updateStrip(){
+    [...$('#selectedGrid').children].forEach((button,i)=>{
+      button.setAttribute('aria-pressed',String(i===state.hero));
+    });
+  }
+  function selectFilm(i){
+    if(!state.featured.length)return;
+    state.hero=(i+state.featured.length)%state.featured.length;
+    renderHero(true);
+  }
+  $('#heroPrevious').onclick=()=>selectFilm(state.hero-1);
+  $('#heroNext').onclick=()=>selectFilm(state.hero+1);
+  function watch(){
+    const work=state.featured[state.hero];
+    if(work){openWork(work);playWork(work);}
+  }
+  $('#heroFilm').onclick=watch;
+  $('#heroDetails').onclick=watch;
+  $('.cinema').addEventListener('keydown',event=>{
+    if(!['ArrowLeft','ArrowRight'].includes(event.key))return;
+    event.preventDefault();
+    selectFilm(state.hero+(event.key==='ArrowLeft'?-1:1));
+    if(matchMedia('(max-width:700px)').matches)$('#heroDetails').focus({preventScroll:true});else if($('#selectedGrid').contains(event.target))$('#selectedGrid').children[state.hero].focus({preventScroll:true});
+  });
   function renderFeatured(){
-    $('#featuredCount').textContent=String(Math.max(0,state.featured.length-1)).padStart(2,'0');$('#totalWorks').textContent=state.works.length;$('#archiveCount').textContent=String(state.works.length).padStart(2,'0');const grid=$('#selectedGrid');grid.replaceChildren();
-    if(!state.featured.length){grid.innerHTML='<p class="pf-data-error">등록된 대표 작업이 없습니다.</p>';return;}
-    state.featured.forEach((work,i)=>{if(i!==state.hero)grid.append(makeCard(work,'small',i));});
+    $('#archiveCount').textContent=state.works.length;
+    const grid=$('#selectedGrid');grid.replaceChildren();
+    state.featured.forEach((w,i)=>{
+      const btn=document.createElement('button');
+      btn.dataset.workId=w.id;btn.setAttribute('aria-label',w.title);
+      const label=document.createElement('span');label.textContent=filmName(w);
+      btn.append(makeImage(w,{eager:true}),label);
+      btn.onclick=()=>{if(state.hero===i)watch();else {selectFilm(i);if(matchMedia("(max-width:700px)").matches)$("#heroDetails").focus({preventScroll:true});}};
+      grid.append(btn);
+    });
+    updateStrip();
   }
   function pickCategory(category,scroll=false){
     state.category=category;state.visible=6;if(scroll){state.search='';$('#workSearch').value='';jump('pf-work');}
