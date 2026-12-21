@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-08-28T12:19:04.033Z",
+  "updatedAt": "2026-12-21T01:56:54.933Z",
   "categories": [
     "브랜드·인터뷰",
     "유튜브·콘텐츠",
@@ -9,6 +9,90 @@
     "숏폼"
   ],
   "works": [
+    {
+      "id": "cxOC1bXKx3s",
+      "url": "https://www.youtube.com/watch?v=cxOC1bXKx3s",
+      "videoId": "cxOC1bXKx3s",
+      "title": "\"최동재 딜러님이 가장 믿음이 갑니다\" 할인 면세혜택 무이자 서비스 전부 다 챙겨가세요 !",
+      "category": "유튜브·콘텐츠",
+      "format": "자동차 유튜브",
+      "thumbnail": "https://i.ytimg.com/vi/cxOC1bXKx3s/hqdefault.jpg",
+      "featuredOrder": null,
+      "visible": true,
+      "duration": "8:08"
+    },
+    {
+      "id": "mvVuxbcG6eg",
+      "url": "https://www.youtube.com/watch?v=mvVuxbcG6eg",
+      "videoId": "mvVuxbcG6eg",
+      "title": "THE NEW BMW X5 실물 시승 구매혜택 한번에 총정리 ! 이 영상만 보시면 됩니다",
+      "category": "유튜브·콘텐츠",
+      "format": "자동차 유튜브",
+      "thumbnail": "https://i.ytimg.com/vi/mvVuxbcG6eg/hqdefault.jpg",
+      "featuredOrder": null,
+      "visible": true,
+      "duration": "14:54"
+    },
+    {
+      "id": "ubIZHlxoZG0",
+      "url": "https://www.youtube.com/watch?v=ubIZHlxoZG0",
+      "videoId": "ubIZHlxoZG0",
+      "title": "BMW X3 20i M스포츠 출고, 할인 그 이상의 가치를 보여드리겠습니다.",
+      "category": "유튜브·콘텐츠",
+      "format": "자동차 유튜브",
+      "thumbnail": "https://i.ytimg.com/vi/ubIZHlxoZG0/hqdefault.jpg",
+      "featuredOrder": null,
+      "visible": true,
+      "duration": "10:04"
+    },
+    {
+      "id": "ZMot7m4jmgA",
+      "url": "https://www.youtube.com/watch?v=ZMot7m4jmgA",
+      "videoId": "ZMot7m4jmgA",
+      "title": "BMW X7 할인 때문에 문의하고, 신뢰 때문에 계약했습니다.",
+      "category": "유튜브·콘텐츠",
+      "format": "자동차 유튜브",
+      "thumbnail": "https://i.ytimg.com/vi/ZMot7m4jmgA/hqdefault.jpg",
+      "featuredOrder": null,
+      "visible": true,
+      "duration": "10:20"
+    },
+    {
+      "id": "COLNJ-AUupM",
+      "url": "https://www.youtube.com/watch?v=COLNJ-AUupM",
+      "videoId": "COLNJ-AUupM",
+      "title": "BMW X3 저도 구매했습니다!",
+      "category": "유튜브·콘텐츠",
+      "format": "자동차 유튜브",
+      "thumbnail": "https://i.ytimg.com/vi/COLNJ-AUupM/hqdefault.jpg",
+      "featuredOrder": null,
+      "visible": true,
+      "duration": "10:29"
+    },
+    {
+      "id": "V-REcNAf-Kc",
+      "url": "https://www.youtube.com/watch?v=V-REcNAf-Kc",
+      "videoId": "V-REcNAf-Kc",
+      "title": "인생 첫차가 BMW 3시리즈?! 청주에서 수원까지 찾아주신 이유",
+      "category": "유튜브·콘텐츠",
+      "format": "자동차 유튜브",
+      "thumbnail": "https://i.ytimg.com/vi/V-REcNAf-Kc/hqdefault.jpg",
+      "featuredOrder": null,
+      "visible": true,
+      "duration": "9:46"
+    },
+    {
+      "id": "PwqIdTssqSo",
+      "url": "https://www.youtube.com/watch?v=PwqIdTssqSo",
+      "videoId": "PwqIdTssqSo",
+      "title": "BMW 7시리즈 할인 이 정도입니다! 740i M스포츠 프로, 무이자까지 완벽하게!",
+      "category": "유튜브·콘텐츠",
+      "format": "자동차 유튜브",
+      "thumbnail": "https://i.ytimg.com/vi/PwqIdTssqSo/hqdefault.jpg",
+      "featuredOrder": null,
+      "visible": true,
+      "duration": "12:36"
+    },
     {
       "id": "NfCqeF-Qpg4",
       "url": "https://www.youtube.com/watch?v=NfCqeF-Qpg4",
